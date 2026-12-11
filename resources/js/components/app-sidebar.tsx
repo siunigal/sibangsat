@@ -22,6 +22,36 @@ const mainNavItems: NavItem[] = [
         href: dashboard(),
         icon: LayoutGrid,
     },
+    {
+        title: 'Users',
+        href: '/users',
+        icon: LayoutGrid,
+    },
+    {
+        title: 'Categories',
+        href: '/categories',
+        icon: LayoutGrid,
+    },
+    {
+        title: 'Units',
+        href: '/units',
+        icon: LayoutGrid,
+    },
+    {
+        title: 'Taxes',
+        href: '/taxes',
+        icon: LayoutGrid,
+    },
+    {
+        title: 'Payment Methods',
+        href: '/payment-methods',
+        icon: LayoutGrid,
+    },
+    {
+        title: 'Products',
+        href: '/products',
+        icon: LayoutGrid,
+    },
 ];
 
 const footerNavItems: NavItem[] = [

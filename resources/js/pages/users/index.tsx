@@ -1,6 +1,4 @@
-import { Head, Link, router } from "@inertiajs/react";
-import { PlaceholderPattern } from "@/components/ui/placeholder-pattern";
-import { dashboard } from "@/routes";
+import { Head, Link, router, usePage } from "@inertiajs/react";
 import {
     Table,
     TableBody,
@@ -34,6 +32,7 @@ type User = {
     e_url: string;
     d_url: string;
 };
+
 interface Props {
     filters: {
         search: string;
@@ -45,10 +44,18 @@ interface Props {
 }
 
 export default function UsersIndex({ filters, users, c_url }: Props) {
+    // Mengambil role dari shared props Inertia (mendukung auth.role atau auth.user.role)
+    const { auth } = usePage<{ auth: { role?: string; user?: { role: string } } }>().props;
+    const currentUserRole = auth?.role ?? auth?.user?.role;
+
+    const canCreate = currentUserRole === "administrator";
+    const canEditOrDelete = ["administrator", "manager"].includes(currentUserRole ?? "");
+
     const [search, setSearch] = useState(filters.search ?? "");
     const handleDelete = (userId: number) => {
         router.delete(`/users/${userId}`);
     };
+
     return (
         <>
             <Head title="Users" />
@@ -78,14 +85,16 @@ export default function UsersIndex({ filters, users, c_url }: Props) {
                             />
                         </div>
 
-                        {/* Button Link */}
-                        <Link
-                            href={"/users/create"}
-                            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring shrink-0"
-                        >
-                            <Plus className="mr-2 h-4 w-4" />
-                            Tambah User
-                        </Link>
+                        {/* Button Tambah User: Hanya administrator */}
+                        {canCreate && (
+                            <Link
+                                href={"/users/create"}
+                                className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring shrink-0"
+                            >
+                                <Plus className="mr-2 h-4 w-4" />
+                                Tambah User
+                            </Link>
+                        )}
                     </div>
                     <Table>
                         <TableHeader>
@@ -94,7 +103,7 @@ export default function UsersIndex({ filters, users, c_url }: Props) {
                                 <TableHead>Nama</TableHead>
                                 <TableHead>Email</TableHead>
                                 <TableHead>Role</TableHead>
-                                <TableHead>Action</TableHead>
+                                {canEditOrDelete && <TableHead>Action</TableHead>}
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -111,47 +120,50 @@ export default function UsersIndex({ filters, users, c_url }: Props) {
                                             {user.role}
                                         </Badge>
                                     </TableCell>
-                                    <TableCell>
-                                        <Link
-                                            href={`/users/${user.id}/edit`}
-                                            className="bg-amber-400 px-4.5 py-2 rounded text-white hover:bg-amber-600 mr-2"
-                                        >
-                                            Edit
-                                        </Link>
-                                        <AlertDialog>
-                                            <AlertDialogTrigger asChild>
-                                                <Button variant="destructive">
-                                                    Hapus
-                                                </Button>
-                                            </AlertDialogTrigger>
-                                            <AlertDialogContent>
-                                                <AlertDialogHeader>
-                                                    <AlertDialogTitle>
-                                                        Konfirmasi Hapus
-                                                    </AlertDialogTitle>
-                                                    <AlertDialogDescription>
-                                                        Apakah Anda yakin ingin
-                                                        menghapus user ini?
-                                                    </AlertDialogDescription>
-                                                </AlertDialogHeader>
-
-                                                <AlertDialogFooter>
-                                                    <AlertDialogCancel>
-                                                        Batal
-                                                    </AlertDialogCancel>
-                                                    <AlertDialogAction
-                                                        onClick={() =>
-                                                            handleDelete(
-                                                                user.id,
-                                                            )
-                                                        }
-                                                    >
+                                    {/* Kolom Action: Hanya administrator dan manager */}
+                                    {canEditOrDelete && (
+                                        <TableCell>
+                                            <Link
+                                                href={`/users/${user.id}/edit`}
+                                                className="bg-amber-400 px-4.5 py-2 rounded text-white hover:bg-amber-600 mr-2"
+                                            >
+                                                Edit
+                                            </Link>
+                                            <AlertDialog>
+                                                <AlertDialogTrigger asChild>
+                                                    <Button variant="destructive">
                                                         Hapus
-                                                    </AlertDialogAction>
-                                                </AlertDialogFooter>
-                                            </AlertDialogContent>
-                                        </AlertDialog>
-                                    </TableCell>
+                                                    </Button>
+                                                </AlertDialogTrigger>
+                                                <AlertDialogContent>
+                                                    <AlertDialogHeader>
+                                                        <AlertDialogTitle>
+                                                            Konfirmasi Hapus
+                                                        </AlertDialogTitle>
+                                                        <AlertDialogDescription>
+                                                            Apakah Anda yakin ingin
+                                                            menghapus user ini?
+                                                        </AlertDialogDescription>
+                                                    </AlertDialogHeader>
+
+                                                    <AlertDialogFooter>
+                                                        <AlertDialogCancel>
+                                                            Batal
+                                                        </AlertDialogCancel>
+                                                        <AlertDialogAction
+                                                            onClick={() =>
+                                                                handleDelete(
+                                                                    user.id,
+                                                                )
+                                                            }
+                                                        >
+                                                            Hapus
+                                                        </AlertDialogAction>
+                                                    </AlertDialogFooter>
+                                                </AlertDialogContent>
+                                            </AlertDialog>
+                                        </TableCell>
+                                    )}
                                 </TableRow>
                             ))}
                         </TableBody>

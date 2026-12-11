@@ -1,3 +1,4 @@
+import { FlashMessage } from '@/components/flash-message';
 import AppLayoutTemplate from '@/layouts/app/app-sidebar-layout';
 import type { BreadcrumbItem } from '@/types';
 
@@ -10,6 +11,7 @@ export default function AppLayout({
 }) {
     return (
         <AppLayoutTemplate breadcrumbs={breadcrumbs}>
+            <FlashMessage />
             {children}
         </AppLayoutTemplate>
     );

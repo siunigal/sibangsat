@@ -3,7 +3,13 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Save } from "lucide-react";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 
 type User = {
     id: number;
@@ -21,7 +27,7 @@ export default function UsersEdit({ user }: Props) {
         name: user.name || "",
         email: user.email || "",
         password: "", // Dikosongkan, diisi hanya jika ingin diubah
-        role: user.role || "user",
+        role: user.role || "customer",
     });
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -126,19 +132,35 @@ export default function UsersEdit({ user }: Props) {
                                     setData("role", value)
                                 }
                             >
-                                <SelectTrigger>
-                                    <SelectValue />
+                                <SelectTrigger className="w-full">
+                                    <SelectValue placeholder="Pilih Role" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="admin">Admin</SelectItem>
+                                    <SelectItem value="administrator">
+                                        Administrator
+                                    </SelectItem>
                                     <SelectItem value="manager">
                                         Manager
                                     </SelectItem>
-
-                                    <SelectItem value="user">User</SelectItem>
+                                    <SelectItem value="customer">
+                                        Customer
+                                    </SelectItem>
+                                    <SelectItem value="cashier">
+                                        Cashier
+                                    </SelectItem>
+                                    <SelectItem value="finance">
+                                        Finance
+                                    </SelectItem>
+                                    <SelectItem value="leader">
+                                        Leader
+                                    </SelectItem>
                                 </SelectContent>
                             </Select>
-                            {errors.role && <p>{errors.role}</p>}
+                            {errors.role && (
+                                <p className="text-xs text-destructive">
+                                    {errors.role}
+                                </p>
+                            )}
                         </div>
 
                         {/* Action Buttons */}

@@ -99,9 +99,12 @@ export default function UsersCreate() {
                                 className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-background"
                             >
                                 <option value="">Pilih Role</option>
-                                <option value="user">User</option>
-                                <option value="admin">Admin</option>
+                                <option value="administrator">Administrator</option>
                                 <option value="manager">Manager</option>
+                                <option value="customer">Customer</option>
+                                <option value="cashier">Cashier</option>
+                                <option value="finance">Finance</option>
+                                <option value="leader">Leader</option>
                             </select>
                             {errors.role && (
                                 <p className="text-xs text-destructive">{errors.role}</p>

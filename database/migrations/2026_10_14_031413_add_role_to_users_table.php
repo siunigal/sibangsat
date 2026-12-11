@@ -13,10 +13,13 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->enum('role', [
-                'admin',
+                'administrator',
                 'manager',
-                'user'
-            ])->default('user')->after('email');
+                'customer',
+                'cashier',
+                'finance',
+                'leader'
+            ])->default('customer')->after('email');
         });
     }
 

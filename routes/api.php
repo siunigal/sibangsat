@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\DashboarController;
 
 // Public Routes (Tanpa Auth)
@@ -15,6 +16,8 @@ Route::middleware('auth:sanctum')->group(function () {
         return $request->user();
     });
     Route::get('/dashboard', [DashboarController::class, 'index']);
+    Route::get('/categories', [CategoryController::class, 'index']);
+    Route::get('/categories/search', [CategoryController::class, 'search']);
 
     
     Route::post('/logout', [AuthController::class, 'logout']);
